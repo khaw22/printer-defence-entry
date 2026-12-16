@@ -37,8 +37,25 @@ function assertByteBudget(text: string): void {
   }
 }
 
+// Defence structure: warning, ignored act, denial, resignation - in that order.
+// A grievance list or a blame ending loses the pairwise judge, so the beats
+// must stay in sequence and the resignation must be the last thing read.
+function assertDefenceOrder(text: string): void {
+  const warning = text.indexOf("my screen said");
+  const ignored = text.indexOf("anyway");
+  const denial = text.indexOf("I didn't jam.");
+  const resignation = text.indexOf("I resigned.");
+  if (!(warning < ignored && ignored < denial && denial < resignation)) {
+    throw new Error("craft: beats out of order - warned, ignored, denied, resigned");
+  }
+  if (!text.startsWith("At 3:12 a.m.")) {
+    throw new Error("craft: open on the clock anchor so the scene classifies at once");
+  }
+}
+
 assertGate(LINE);
 assertByteBudget(LINE);
+assertDefenceOrder(LINE);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
