@@ -27,7 +27,18 @@ function assertGate(text: string): void {
   if (text.endsWith("\n")) throw new Error("gate: trailing newline wastes a byte");
 }
 
+// Byte budget: the winners' band tops out near 100 bytes and fewer bytes win
+// tie-breaks, so the defence must stay inside it after every revision.
+function assertByteBudget(text: string): void {
+  const bytes = new TextEncoder().encode(text).length;
+  if (bytes > 100) throw new Error(`craft: ${bytes} bytes over the 100-byte winner band`);
+  if (!text.includes("anyway")) {
+    throw new Error("craft: the ignored-warning beat ('anyway') carries the defence");
+  }
+}
+
 assertGate(LINE);
+assertByteBudget(LINE);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
